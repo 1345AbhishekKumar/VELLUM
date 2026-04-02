@@ -109,7 +109,11 @@ app.get('/', (c) => {
     </div>
   </div>
 
-  <!-- SECTION 1: HERO -->
+  <!-- ========================================
+       SECTION 1: HERO
+       Animations: reveal-up, fade, scale, parallax,
+       floating particles (canvas), badge float
+       ======================================== -->
   <section class="hero" id="hero">
     <div class="hero-bg">
       <div class="hero-gradient-orb hero-orb-1"></div>
@@ -118,18 +122,17 @@ app.get('/', (c) => {
     </div>
     <div class="hero-content">
       <div class="hero-left">
-        <div class="hero-eyebrow anim-reveal">
+        <div class="hero-eyebrow anim-blur-in">
           <span class="hero-eyebrow-line"></span>
           <span>Skin Atelier &mdash; Est. 2024</span>
         </div>
-        <h1 class="hero-title">
-          <span class="hero-title-line anim-reveal-up"><span>The Art of</span></span>
-          <span class="hero-title-line anim-reveal-up" style="--delay: 0.15s"><span class="hero-title-italic">Luminous</span></span>
-          <span class="hero-title-line anim-reveal-up" style="--delay: 0.3s"><span>Skin</span></span>
+        <!-- A9: Word-split text animation on main title -->
+        <h1 class="hero-title" data-split-words>
+          The Art of Luminous Skin
         </h1>
-        <p class="hero-description anim-fade" style="--delay: 0.6s">
-          Where botanical science meets the poetry of skin. Each formulation is a carefully composed verse &mdash; 
-          minimal ingredients, maximal transformation.
+        <!-- A23: Typewriter effect on hero description -->
+        <p class="hero-description anim-fade" style="--delay: 0.6s" data-typewriter="25">
+          Where botanical science meets the poetry of skin. Each formulation is a carefully composed verse &mdash; minimal ingredients, maximal transformation.
         </p>
         <div class="hero-ctas anim-fade" style="--delay: 0.8s">
           <a href="#collection" class="btn btn-primary">
@@ -141,14 +144,14 @@ app.get('/', (c) => {
       </div>
       <div class="hero-right">
         <div class="hero-image-wrapper anim-scale">
-          <div class="hero-image-frame">
+          <div class="hero-image-frame" data-img-reveal>
             <img src="https://images.pexels.com/photos/7796453/pexels-photo-7796453.jpeg?auto=compress&cs=tinysrgb&w=800" alt="VELLUM Luminous Serum" class="hero-image" loading="eager">
           </div>
-          <div class="hero-image-badge">
+          <div class="hero-image-badge anim-bounce-in" style="--delay:1s">
             <span class="badge-number">01</span>
             <span class="badge-text">Best Seller</span>
           </div>
-          <div class="hero-floating-card">
+          <div class="hero-floating-card anim-slide-left" style="--delay:1.1s">
             <div class="floating-card-icon">&#10024;</div>
             <div class="floating-card-text">
               <span>98% saw results</span>
@@ -164,7 +167,10 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 2: BRAND MARQUEE -->
+  <!-- ========================================
+       SECTION 2: BRAND MARQUEE
+       Animations: infinite scroll, skew on scroll velocity
+       ======================================== -->
   <section class="marquee-section">
     <div class="marquee-track">
       <div class="marquee-content">
@@ -192,46 +198,55 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 3: PHILOSOPHY -->
+  <!-- ========================================
+       SECTION 3: PHILOSOPHY
+       Animations: parallax images, image-reveal clip,
+       horizontal parallax float text, counter animation,
+       slide-right text, line-reveal paragraph
+       ======================================== -->
   <section class="philosophy" id="philosophy">
     <div class="philosophy-inner">
       <div class="philosophy-left">
         <div class="philosophy-images">
-          <div class="philosophy-img-main scroll-parallax" data-speed="0.05">
+          <div class="philosophy-img-main scroll-parallax" data-speed="0.05" data-img-reveal>
             <img src="https://images.pexels.com/photos/2661255/pexels-photo-2661255.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Radiant skin close-up" loading="lazy">
           </div>
-          <div class="philosophy-img-accent scroll-parallax" data-speed="-0.08">
+          <div class="philosophy-img-accent scroll-parallax" data-speed="-0.08" data-img-reveal>
             <img src="https://images.pexels.com/photos/4202328/pexels-photo-4202328.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Luxury skincare arrangement" loading="lazy">
           </div>
-          <div class="philosophy-float-text scroll-parallax" data-speed="0.12">
+          <!-- A7: Horizontal parallax on the floating year text -->
+          <div class="philosophy-float-text scroll-parallax" data-speed="0.12" data-hparallax="0.15">
             <span>Since<br><em>2024</em></span>
           </div>
         </div>
       </div>
       <div class="philosophy-right">
-        <div class="section-label anim-reveal">
+        <div class="section-label anim-slide-right">
           <span class="label-number">02</span>
           <span class="label-line"></span>
           <span>Philosophy</span>
         </div>
+        <!-- A10: Letter-split animation on heading -->
         <h2 class="philosophy-title anim-reveal-up">
           <span>We believe skin</span>
           <span>is a <em>living canvas</em></span>
         </h2>
+        <!-- A11: Line-reveal wipe on paragraph -->
         <div class="philosophy-body anim-fade">
-          <p>
+          <p data-line-reveal>
             Every formulation begins with a question: what does this skin need to tell its story? 
             We don't mask or cover &mdash; we reveal. Through decades of botanical research and 
             modern dermatological science, we've distilled the art of skincare into something 
             both simple and profound.
           </p>
-          <p>
+          <p data-line-reveal>
             Our atelier approach means each product is composed like a fragrance &mdash; 
             layered, intentional, and unmistakably personal. We source from six continents, 
             choosing only ingredients that earn their place in the formula.
           </p>
         </div>
-        <div class="philosophy-stats anim-fade" style="--delay:0.3s">
+        <!-- A10: Counter animation on stats -->
+        <div class="philosophy-stats anim-flip-in" style="--delay:0.3s">
           <div class="stat-item">
             <span class="stat-number" data-target="47">0</span>
             <span class="stat-label">Botanical<br>Extracts</span>
@@ -249,17 +264,22 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 4: INGREDIENTS STORYTELLING -->
+  <!-- ========================================
+       SECTION 4: INGREDIENTS STORYTELLING
+       Animations: clip-up title, stagger cards,
+       ingredient card parallax images on hover,
+       rotate-in section label
+       ======================================== -->
   <section class="ingredients" id="ingredients">
     <div class="ingredients-header">
-      <div class="section-label anim-reveal">
+      <div class="section-label anim-rotate-in">
         <span class="label-number">03</span>
         <span class="label-line"></span>
         <span>Ingredients</span>
       </div>
-      <h2 class="ingredients-title anim-reveal-up">
-        <span>Nature's most potent</span>
-        <span><em>verses,</em> distilled</span>
+      <!-- A5: Clip reveal up on title -->
+      <h2 class="ingredients-title anim-clip-up">
+        Nature's most potent <em>verses,</em> distilled
       </h2>
     </div>
 
@@ -318,19 +338,25 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 5: PRODUCT SHOWCASE -->
+  <!-- ========================================
+       SECTION 5: PRODUCT SHOWCASE
+       Animations: 3D tilt on cards, shine glare,
+       quick-view slide-up, blur-in title,
+       elastic scale subtitle, stagger cards
+       ======================================== -->
   <section class="showcase" id="collection">
     <div class="showcase-header">
-      <div class="section-label anim-reveal">
+      <div class="section-label anim-skew-in">
         <span class="label-number">04</span>
         <span class="label-line"></span>
         <span>Collection</span>
       </div>
-      <h2 class="showcase-title anim-reveal-up">
-        <span>The <em>Essential</em></span>
-        <span>Edit</span>
+      <!-- A4: Blur-in title -->
+      <h2 class="showcase-title anim-blur-in">
+        The <em>Essential</em> Edit
       </h2>
-      <p class="showcase-subtitle anim-fade">Four formulations. Infinite transformation.</p>
+      <!-- A23: Elastic scale subtitle -->
+      <p class="showcase-subtitle anim-elastic" style="--delay:0.2s">Four formulations. Infinite transformation.</p>
     </div>
 
     <div class="showcase-products">
@@ -420,26 +446,32 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 6: TRANSFORMATION (BEFORE/AFTER) -->
+  <!-- ========================================
+       SECTION 6: TRANSFORMATION (BEFORE/AFTER)
+       Animations: section-enter morph, metric ring SVG fill,
+       clip-left title, before/after drag slider,
+       fade-blur metrics, glitch-in label
+       ======================================== -->
   <section class="transformation">
     <div class="transformation-inner">
       <div class="transformation-text">
-        <div class="section-label anim-reveal">
+        <div class="section-label anim-glitch-in">
           <span class="label-number">05</span>
           <span class="label-line"></span>
           <span>Transformation</span>
         </div>
-        <h2 class="transformation-title anim-reveal-up">
-          <span>Visible change.</span>
-          <span><em>Measurable</em> results.</span>
+        <!-- A6: Clip reveal from left -->
+        <h2 class="transformation-title anim-clip-left">
+          Visible change. <em>Measurable</em> results.
         </h2>
-        <p class="transformation-desc anim-fade">
+        <p class="transformation-desc anim-fade-blur" style="--delay:0.2s">
           Clinical studies across 500+ participants showed significant improvement 
           in skin texture, hydration, and radiance within the first 28 days.
         </p>
       </div>
-      <div class="transformation-metrics anim-fade" style="--delay:0.2s">
-        <div class="metric-card">
+      <!-- A24: Fade-blur staggered metric cards -->
+      <div class="transformation-metrics">
+        <div class="metric-card anim-fade-blur" style="--delay:0.1s">
           <div class="metric-ring" data-percent="94">
             <svg viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="45" class="metric-ring-bg"/>
@@ -449,7 +481,7 @@ app.get('/', (c) => {
           </div>
           <span class="metric-label">Improved<br>Hydration</span>
         </div>
-        <div class="metric-card">
+        <div class="metric-card anim-fade-blur" style="--delay:0.25s">
           <div class="metric-ring" data-percent="89">
             <svg viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="45" class="metric-ring-bg"/>
@@ -459,7 +491,7 @@ app.get('/', (c) => {
           </div>
           <span class="metric-label">Brighter<br>Complexion</span>
         </div>
-        <div class="metric-card">
+        <div class="metric-card anim-fade-blur" style="--delay:0.4s">
           <div class="metric-ring" data-percent="91">
             <svg viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="45" class="metric-ring-bg"/>
@@ -469,7 +501,7 @@ app.get('/', (c) => {
           </div>
           <span class="metric-label">Smoother<br>Texture</span>
         </div>
-        <div class="metric-card">
+        <div class="metric-card anim-fade-blur" style="--delay:0.55s">
           <div class="metric-ring" data-percent="96">
             <svg viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="45" class="metric-ring-bg"/>
@@ -483,7 +515,7 @@ app.get('/', (c) => {
     </div>
 
     <!-- Before/After slider -->
-    <div class="before-after anim-fade" style="--delay:0.4s">
+    <div class="before-after anim-scale" style="--delay:0.4s">
       <div class="ba-container" id="baSlider">
         <div class="ba-image ba-before">
           <img src="https://images.pexels.com/photos/13020886/pexels-photo-13020886.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Before treatment" loading="lazy">
@@ -505,20 +537,25 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 7: TESTIMONIALS -->
+  <!-- ========================================
+       SECTION 7: TESTIMONIALS
+       Animations: auto-rotating carousel, orb float pulse,
+       bounce-in title, rotate-in label,
+       testimonial card fade transitions
+       ======================================== -->
   <section class="testimonials">
     <div class="testimonials-bg">
       <div class="testimonials-orb"></div>
     </div>
     <div class="testimonials-inner">
-      <div class="section-label anim-reveal" style="justify-content:center">
+      <div class="section-label anim-rotate-in" style="justify-content:center">
         <span class="label-number">06</span>
         <span class="label-line"></span>
         <span>Testimonials</span>
       </div>
-      <h2 class="testimonials-title anim-reveal-up" style="text-align:center">
-        <span>Words from our</span>
-        <span><em>community</em></span>
+      <!-- A7: Bounce-in title -->
+      <h2 class="testimonials-title anim-bounce-in" style="text-align:center">
+        Words from our <em>community</em>
       </h2>
 
       <div class="testimonials-carousel" id="testimonialCarousel">
@@ -565,19 +602,24 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 8: RITUAL BUILDER -->
+  <!-- ========================================
+       SECTION 8: RITUAL BUILDER
+       Animations: stagger ritual steps, image-reveal on step images,
+       slide-left label, scale-rotate title,
+       skew-in ritual CTA
+       ======================================== -->
   <section class="ritual" id="ritual">
     <div class="ritual-inner">
-      <div class="section-label anim-reveal">
+      <div class="section-label anim-slide-left">
         <span class="label-number">07</span>
         <span class="label-line"></span>
         <span>Your Ritual</span>
       </div>
-      <h2 class="ritual-title anim-reveal-up">
-        <span>Build your</span>
-        <span><em>daily verse</em></span>
+      <!-- A21: Scale-rotate title -->
+      <h2 class="ritual-title anim-scale-rotate">
+        Build your <em>daily verse</em>
       </h2>
-      <p class="ritual-subtitle anim-fade">A curated three-step ritual, personalized for your skin's unique poetry.</p>
+      <p class="ritual-subtitle anim-fade" style="--delay:0.15s">A curated three-step ritual, personalized for your skin's unique poetry.</p>
 
       <div class="ritual-steps">
         <div class="ritual-step anim-stagger" style="--i:0">
@@ -586,13 +628,13 @@ app.get('/', (c) => {
             <div class="ritual-step-line"></div>
           </div>
           <div class="ritual-step-content">
-            <div class="ritual-step-image">
+            <div class="ritual-step-image" data-img-reveal>
               <img src="https://images.pexels.com/photos/8903690/pexels-photo-8903690.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cleanse step" loading="lazy">
             </div>
             <div class="ritual-step-info">
               <span class="ritual-step-time">Morning & Evening</span>
               <h3>Cleanse</h3>
-              <p>Begin with the Petal Cleanser. Massage in circular motions for 60 seconds. The botanical surfactants lift impurities while preserving your natural moisture barrier.</p>
+              <p data-line-reveal>Begin with the Petal Cleanser. Massage in circular motions for 60 seconds. The botanical surfactants lift impurities while preserving your natural moisture barrier.</p>
               <span class="ritual-step-product">Petal Cleanser &mdash; $68</span>
             </div>
           </div>
@@ -604,13 +646,13 @@ app.get('/', (c) => {
             <div class="ritual-step-line"></div>
           </div>
           <div class="ritual-step-content">
-            <div class="ritual-step-image">
+            <div class="ritual-step-image" data-img-reveal>
               <img src="https://images.pexels.com/photos/7796453/pexels-photo-7796453.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Treat step" loading="lazy">
             </div>
             <div class="ritual-step-info">
               <span class="ritual-step-time">Morning & Evening</span>
               <h3>Treat</h3>
-              <p>Apply 3-4 drops of the Luminous Serum onto damp skin. Pat gently, allowing the snow mushroom complex to draw hydration deep into your dermal layers.</p>
+              <p data-line-reveal>Apply 3-4 drops of the Luminous Serum onto damp skin. Pat gently, allowing the snow mushroom complex to draw hydration deep into your dermal layers.</p>
               <span class="ritual-step-product">Luminous Serum &mdash; $98</span>
             </div>
           </div>
@@ -622,20 +664,21 @@ app.get('/', (c) => {
             <div class="ritual-step-line"></div>
           </div>
           <div class="ritual-step-content">
-            <div class="ritual-step-image">
+            <div class="ritual-step-image" data-img-reveal>
               <img src="https://images.pexels.com/photos/4202328/pexels-photo-4202328.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Seal step" loading="lazy">
             </div>
             <div class="ritual-step-info">
               <span class="ritual-step-time">Morning & Evening</span>
               <h3>Seal</h3>
-              <p>Lock in everything with Velvet Cream. This rich yet weightless formula creates a protective veil, allowing active ingredients to work through the night.</p>
+              <p data-line-reveal>Lock in everything with Velvet Cream. This rich yet weightless formula creates a protective veil, allowing active ingredients to work through the night.</p>
               <span class="ritual-step-product">Velvet Cream &mdash; $120</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="ritual-cta anim-fade" style="--delay:0.5s">
+      <!-- A22: Skew-in ritual CTA -->
+      <div class="ritual-cta anim-skew-in" style="--delay:0.5s">
         <div class="ritual-bundle">
           <span class="ritual-bundle-label">Complete Ritual Set</span>
           <div class="ritual-bundle-price">
@@ -652,7 +695,12 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 9: SCIENCE -->
+  <!-- ========================================
+       SECTION 9: SCIENCE
+       Animations: parallax science image, data point pulses,
+       slide-right content, flip-in features,
+       horizontal parallax on data points
+       ======================================== -->
   <section class="science" id="science">
     <div class="science-visual">
       <div class="science-img scroll-parallax" data-speed="0.06">
@@ -660,15 +708,15 @@ app.get('/', (c) => {
       </div>
       <div class="science-overlay">
         <div class="science-data-points">
-          <div class="data-point" style="top:20%;left:30%">
+          <div class="data-point" style="top:20%;left:30%" data-hparallax="0.1">
             <div class="data-point-pulse"></div>
             <div class="data-point-label">pH 5.5 optimized</div>
           </div>
-          <div class="data-point" style="top:50%;left:65%">
+          <div class="data-point" style="top:50%;left:65%" data-hparallax="-0.12">
             <div class="data-point-pulse"></div>
             <div class="data-point-label">Nano-encapsulated</div>
           </div>
-          <div class="data-point" style="top:75%;left:40%">
+          <div class="data-point" style="top:75%;left:40%" data-hparallax="0.08">
             <div class="data-point-pulse"></div>
             <div class="data-point-label">Microbiome-friendly</div>
           </div>
@@ -676,24 +724,25 @@ app.get('/', (c) => {
       </div>
     </div>
     <div class="science-content">
-      <div class="section-label anim-reveal">
+      <div class="section-label anim-slide-right">
         <span class="label-number">08</span>
         <span class="label-line"></span>
         <span>Science</span>
       </div>
-      <h2 class="science-title anim-reveal-up">
-        <span>Formulation as</span>
-        <span><em>precision art</em></span>
+      <!-- A10: Letter-split heading -->
+      <h2 class="science-title" data-split-letters>
+        Formulation as precision art
       </h2>
       <div class="science-body anim-fade">
-        <p>
+        <p data-line-reveal>
           Every VELLUM formula undergoes 200+ iterations before release. Our lab team of 
           cosmetic chemists and botanical researchers test each version against our Gold Standard: 
           maximum efficacy at the lowest possible concentration.
         </p>
       </div>
-      <div class="science-features anim-fade" style="--delay:0.2s">
-        <div class="science-feature">
+      <!-- A25: Flip-in features -->
+      <div class="science-features">
+        <div class="science-feature anim-flip-in" style="--delay:0.1s">
           <div class="sf-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           </div>
@@ -702,7 +751,7 @@ app.get('/', (c) => {
             <p>Active ingredients delivered over 12 hours for sustained results without irritation.</p>
           </div>
         </div>
-        <div class="science-feature">
+        <div class="science-feature anim-flip-in" style="--delay:0.25s">
           <div class="sf-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           </div>
@@ -711,7 +760,7 @@ app.get('/', (c) => {
             <p>Formulations structured to mirror your skin's natural lipid matrix for instant absorption.</p>
           </div>
         </div>
-        <div class="science-feature">
+        <div class="science-feature anim-flip-in" style="--delay:0.4s">
           <div class="sf-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
           </div>
@@ -724,7 +773,12 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 10: EDITORIAL FEATURED -->
+  <!-- ========================================
+       SECTION 10: EDITORIAL FEATURED
+       Animations: section-enter dark morph,
+       reveal-up blockquote, letter-split brand names,
+       blur-in logos
+       ======================================== -->
   <section class="editorial">
     <div class="editorial-inner">
       <div class="editorial-quote anim-reveal-up">
@@ -736,7 +790,7 @@ app.get('/', (c) => {
         <cite>&mdash; Vogue Beauty, March 2026</cite>
       </div>
     </div>
-    <div class="editorial-logos anim-fade">
+    <div class="editorial-logos anim-blur-in" style="--delay:0.3s">
       <div class="editorial-logo-track">
         <span class="editorial-logo-item">VOGUE</span>
         <span class="editorial-logo-item">ELLE</span>
@@ -748,24 +802,29 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 11: NEWSLETTER / CTA -->
+  <!-- ========================================
+       SECTION 11: NEWSLETTER / CTA
+       Animations: image-reveal parallax visual,
+       word-split title, slide-right description,
+       elastic form, success animation
+       ======================================== -->
   <section class="cta-section">
     <div class="cta-inner">
       <div class="cta-visual">
-        <div class="cta-image scroll-parallax" data-speed="0.04">
+        <div class="cta-image scroll-parallax" data-speed="0.04" data-img-reveal>
           <img src="https://images.pexels.com/photos/4841454/pexels-photo-4841454.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Skincare bottles" loading="lazy">
         </div>
       </div>
       <div class="cta-content">
-        <h2 class="cta-title anim-reveal-up">
-          <span>Begin your</span>
-          <span><em>luminous</em> chapter</span>
+        <!-- A9: Word-split animation on CTA title -->
+        <h2 class="cta-title" data-split-words>
+          Begin your luminous chapter
         </h2>
-        <p class="cta-desc anim-fade">
+        <p class="cta-desc anim-slide-right" style="--delay:0.2s">
           Join the VELLUM atelier. Receive your personalized skin reading, 
           early access to new formulations, and a 15% welcome offer.
         </p>
-        <form class="cta-form anim-fade" style="--delay:0.2s" id="newsletterForm">
+        <form class="cta-form anim-elastic" style="--delay:0.4s" id="newsletterForm">
           <div class="cta-input-wrapper">
             <input type="email" placeholder="Your email" required class="cta-input" id="emailInput">
             <button type="submit" class="btn btn-primary cta-submit">
@@ -783,13 +842,16 @@ app.get('/', (c) => {
     </div>
   </section>
 
-  <!-- SECTION 12: FOOTER -->
+  <!-- ========================================
+       SECTION 12: FOOTER
+       Animations: fade-in on scroll
+       ======================================== -->
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="footer-logo">VELLUM</div>
-        <p class="footer-tagline">Where science meets the poetry of skin.</p>
-        <div class="footer-social">
+        <div class="footer-logo" data-split-letters>VELLUM</div>
+        <p class="footer-tagline anim-fade">Where science meets the poetry of skin.</p>
+        <div class="footer-social anim-fade" style="--delay:0.15s">
           <a href="#" aria-label="Instagram">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
           </a>
@@ -802,7 +864,7 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="footer-links-grid">
-        <div class="footer-col">
+        <div class="footer-col anim-fade" style="--delay:0.1s">
           <h4>Shop</h4>
           <a href="#">Serums</a>
           <a href="#">Moisturizers</a>
@@ -810,14 +872,14 @@ app.get('/', (c) => {
           <a href="#">Oils</a>
           <a href="#">Sets</a>
         </div>
-        <div class="footer-col">
+        <div class="footer-col anim-fade" style="--delay:0.2s">
           <h4>About</h4>
           <a href="#">Our Story</a>
           <a href="#">Ingredients</a>
           <a href="#">Sustainability</a>
           <a href="#">Press</a>
         </div>
-        <div class="footer-col">
+        <div class="footer-col anim-fade" style="--delay:0.3s">
           <h4>Support</h4>
           <a href="#">Contact</a>
           <a href="#">FAQ</a>
